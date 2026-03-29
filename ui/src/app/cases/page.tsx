@@ -3,6 +3,7 @@
 import { useEffect, useState, useCallback } from "react";
 import { CaseCard } from "@/components/case-card";
 import { FileSearch, Trash2, CheckSquare, Square, X } from "lucide-react";
+import { API_URL } from "@/lib/utils";
 
 interface CaseData {
   _id: string;
@@ -23,15 +24,13 @@ export default function CasesPage() {
   const [selectMode, setSelectMode] = useState(false);
   const [deleting, setDeleting] = useState(false);
 
-  const apiUrl = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8080/api/v1";
-
   const fetchCases = useCallback(() => {
     setLoading(true);
-    fetch(`${apiUrl}/cases?per_page=50`)
+    fetch(`${API_URL}/cases?per_page=50`)
       .then((r) => r.json())
       .then((d) => { setCases(d.cases || []); setLoading(false); })
       .catch(() => setLoading(false));
-  }, [apiUrl]);
+  }, []);
 
   useEffect(() => { fetchCases(); }, [fetchCases]);
 
@@ -51,9 +50,9 @@ export default function CasesPage() {
     setDeleting(true);
     try {
       if (selected.size === 1) {
-        await fetch(`${apiUrl}/cases/${Array.from(selected)[0]}`, { method: "DELETE" });
+        await fetch(`${API_URL}/cases/${Array.from(selected)[0]}`, { method: "DELETE" });
       } else {
-        await fetch(`${apiUrl}/cases/bulk-delete`, {
+        await fetch(`${API_URL}/cases/bulk-delete`, {
           method: "POST", headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ case_ids: Array.from(selected) }),
         });

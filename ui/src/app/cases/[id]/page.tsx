@@ -10,6 +10,7 @@ import {
   ArrowLeft, Download, Shield, AlertTriangle, CheckCircle2, XCircle,
   Clock, Activity, Globe, Hash, Wifi, Search, ChevronDown, ChevronRight
 } from "lucide-react";
+import { API_URL } from "@/lib/utils";
 
 function renderText(raw: any): string {
   if (!raw) return "";
@@ -38,8 +39,7 @@ export default function CaseReportPage() {
   const [activeTab, setActiveTab] = useState("summary");
 
   useEffect(() => {
-    const apiUrl = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8080/api/v1";
-    fetch(`${apiUrl}/cases/${caseId}`).then((r) => r.json()).then(setCaseData).catch(() => {});
+    fetch(`${API_URL}/cases/${caseId}`).then((r) => r.json()).then(setCaseData).catch(() => {});
   }, [caseId]);
 
   if (!caseData) {
@@ -86,8 +86,7 @@ export default function CaseReportPage() {
           {["STIX", "IOCs", "YARA", "Sigma", "MITRE"].map((label) => (
             <button key={label}
               onClick={() => {
-                const apiUrl = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8080/api/v1";
-                window.open(`${apiUrl}/cases/${caseId}/export/${label.toLowerCase().replace(" ", "_")}`, "_blank");
+                window.open(`${API_URL}/cases/${caseId}/export/${label.toLowerCase().replace(" ", "_")}`, "_blank");
               }}
               className="btn-ghost px-2 py-1 text-[10px]">
               <Download size={9} /> {label}

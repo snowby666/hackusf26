@@ -3,6 +3,7 @@
 import { useState, useCallback, useRef } from "react";
 import { useRouter } from "next/navigation";
 import { Upload, Loader2, AlertTriangle, Lock, X, Archive, ArrowRight, Eye, EyeOff } from "lucide-react";
+import { API_URL } from "@/lib/utils";
 
 const ARCHIVE_EXTENSIONS = [".zip", ".rar", ".7z", ".gz", ".tar", ".tar.gz", ".tgz", ".bz2"];
 
@@ -29,8 +30,7 @@ export function FileUpload() {
       formData.append("file", file);
       formData.append("priority", "normal");
       if (password) formData.append("archive_password", password);
-      const apiUrl = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8080/api/v1";
-      const res = await fetch(`${apiUrl}/analyze`, { method: "POST", body: formData });
+      const res = await fetch(`${API_URL}/analyze`, { method: "POST", body: formData });
       if (!res.ok) throw new Error(`Upload failed: ${res.status}`);
       const data = await res.json();
       router.push(`/cases/${data.case_id}/live`);

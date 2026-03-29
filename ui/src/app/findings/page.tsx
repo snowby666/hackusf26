@@ -4,8 +4,7 @@ import {
   AlertTriangle, Download, Share2, MessageSquare, Send,
   ExternalLink, Copy, Check, Webhook, Loader2, BookOpen
 } from "lucide-react";
-
-const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8080/api/v1";
+import { API_URL } from "@/lib/utils";
 
 const TABS = [
   { key: "all", label: "All" },

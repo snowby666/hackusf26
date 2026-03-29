@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { FileUpload } from "@/components/file-upload";
 import { CaseCard } from "@/components/case-card";
 import { ArrowRight, Upload, Search, ShieldCheck, FileText } from "lucide-react";
+import { API_URL } from "@/lib/utils";
 
 
 const STEPS = [
@@ -17,8 +18,7 @@ export default function Home() {
   const [cases, setCases] = useState<any[]>([]);
 
   useEffect(() => {
-    const apiUrl = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8080/api/v1";
-    fetch(`${apiUrl}/cases?per_page=6`)
+    fetch(`${API_URL}/cases?per_page=6`)
       .then((r) => r.json())
       .then((d) => setCases(d.cases || []))
       .catch(() => {});

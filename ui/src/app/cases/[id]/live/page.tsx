@@ -18,8 +18,7 @@ interface Finding {
   _rewindName?: string;
 }
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8080/api/v1";
-const WS_URL = process.env.NEXT_PUBLIC_WS_URL || "ws://localhost:8080/api/v1";
+import { API_URL, WS_URL } from "@/lib/utils";
 
 function tryParseObj(raw: string): Record<string, unknown> | unknown[] | null {
   const trimmed = raw.trim();

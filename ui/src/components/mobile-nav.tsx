@@ -33,7 +33,7 @@ export function MobileNav({ links }: MobileNavProps) {
             </a>
           ))}
           <div className="pt-1 border-t border-[var(--border-subtle)] mt-1">
-            <a href={(process.env.NEXT_PUBLIC_API_URL || "http://localhost:8080/api/v1").replace("/api/v1", "/docs")} target="_blank" rel="noopener noreferrer"
+            <a href="https://api.sentinelhive.dev/docs" target="_blank" rel="noopener noreferrer"
               onClick={() => setOpen(false)}
               className="flex items-center gap-1 rounded-md px-3 py-2.5 text-[13px] text-[var(--text-muted)] hover:text-[var(--text-secondary)] transition-colors">
               API Docs <ExternalLink size={10} />

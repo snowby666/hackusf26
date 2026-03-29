@@ -5,8 +5,8 @@ export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
 
-export const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8080/api/v1";
-export const WS_URL = process.env.NEXT_PUBLIC_WS_URL || "ws://localhost:8080/api/v1";
+export const API_URL = "https://api.sentinelhive.dev/api/v1";
+export const WS_URL = "wss://api.sentinelhive.dev/api/v1";
 
 export const SEVERITY_STYLES: Record<string, string> = {
   CRITICAL: "bg-red-50 text-red-700 border-red-200 dark:bg-red-950 dark:text-red-400 dark:border-red-900",
