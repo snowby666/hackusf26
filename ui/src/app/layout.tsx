@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
 import { ExternalLink, Hexagon } from "lucide-react";
 import { ThemeProvider } from "@/components/theme-provider";
@@ -18,10 +18,15 @@ const jetbrainsMono = JetBrains_Mono({
   display: "swap",
 });
 
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  maximumScale: 1,
+};
+
 export const metadata: Metadata = {
   title: "SentinelHive — Autonomous AI Malware Analysis",
   description: "Upload any suspicious file. A full team of AI security specialists tears it apart — autonomously, collaboratively, and continuously.",
-  viewport: "width=device-width, initial-scale=1, maximum-scale=1",
 };
 
 const NAV_LINKS = [
@@ -63,7 +68,7 @@ export default function RootLayout({
                   </a>
                 ))}
                 <div className="mx-1.5 h-3.5 w-px bg-[var(--border-subtle)]" />
-                <a href="http://localhost:8080/docs" target="_blank" rel="noopener noreferrer"
+                <a href="https://api.sentinelhive.dev/docs" target="_blank" rel="noopener noreferrer"
                   className="flex items-center gap-1 rounded-md px-2.5 py-1.5 text-[12px] text-[var(--text-muted)] hover:text-[var(--text-secondary)] transition-colors">
                   API <ExternalLink size={10} />
                 </a>
