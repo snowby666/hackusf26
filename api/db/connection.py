@@ -13,12 +13,26 @@ def get_client() -> AsyncIOMotorClient:
         logger.info("Connecting to MongoDB at %s", uri.split("@")[-1] if "@" in uri else uri)
         _client = AsyncIOMotorClient(
             uri,
-            serverSelectionTimeoutMS=5000,
+            serverSelectionTimeoutMS=10000,
+            connectTimeoutMS=10000,
+            socketTimeoutMS=20000,
+            retryWrites=True,
+            tlsAllowInvalidCertificates=False,
         )
     return _client
 
 def get_db():
     return get_client()[os.environ.get("MONGODB_DB_NAME", "sentinelhive")]
+
+async def ping_db() -> bool:
+    """Test the MongoDB connection. Returns True if reachable."""
+    try:
+        await get_client().admin.command("ping")
+        logger.info("MongoDB ping OK")
+        return True
+    except Exception as e:
+        logger.error("MongoDB ping failed: %s", e)
+        return False
 
 async def close_client():
     global _client

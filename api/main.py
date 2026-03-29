@@ -13,7 +13,7 @@ logger = logging.getLogger("sentinelhive")
 
 from fastapi.responses import JSONResponse
 from fastapi import Request
-from api.db.connection import close_client
+from api.db.connection import close_client, ping_db
 from api.routes import analyze, cases, websocket, exports, findings
 
 @asynccontextmanager
@@ -21,7 +21,13 @@ async def lifespan(app: FastAPI):
     from tools.registry import register_all_tools
     register_all_tools()
     logger.info("Tool registry initialized")
-    asyncio.create_task(_resume_incomplete_cases())
+
+    db_ok = await ping_db()
+    if db_ok:
+        asyncio.create_task(_resume_incomplete_cases())
+    else:
+        logger.warning("MongoDB unreachable at startup — skipping case resume. API will retry on first request.")
+
     yield
     await close_client()
 
