@@ -149,6 +149,7 @@ async def run_analysis_pipeline(case_id: str, sample_path: str):
     try:
         sandbox_info = await sandbox.spawn_analysis(case_id, sample_path)
         sandboxed = sandbox_info.get("sandboxed", False)
+        await update_case(case_id, {"sandbox_info": {"sandboxed": sandboxed, "container": sandbox_info.get("container_name", "")}})
         await broadcast_to_case(case_id, {
             "type": "sandbox_status",
             "sandboxed": sandboxed,

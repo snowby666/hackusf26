@@ -114,6 +114,8 @@ export default function LiveAnalysisPage() {
       if (data.status === "complete") {
         setIsComplete(true); setCompletedPhases([0,1,2,3,4,5,6,7]); setCurrentPhase(7);
       } else if (data.status === "failed") setError("Analysis failed");
+      if (data.sandbox_info?.sandboxed != null) setSandboxed(data.sandbox_info.sandboxed);
+      else if (data.sandboxed != null) setSandboxed(data.sandboxed);
       if (!hydratedRef.current && Array.isArray(data.agent_log) && data.agent_log.length > 0) {
         hydratedRef.current = true;
         const restored = data.agent_log.map((e: any) => ({ type: "agent_message", agent: e.agent || "system", content: e.msg || "", payload: { summary: e.msg || "" } }));
