@@ -1,0 +1,29 @@
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+motor==3.6.0
+redis[hiredis]==5.2.1
+celery==5.4.0
+openai==1.58.1
+httpx==0.28.1
+python-multipart==0.0.19
+python-jose[cryptography]==3.3.0
+passlib[bcrypt]==1.7.4
+pydantic==2.10.4
+pydantic-settings==2.7.1
+websockets==14.1
+aiofiles==24.1.0
+python-dotenv==1.0.1
+docker==7.1.0
+stix2==3.0.2
+mitreattack-python==4.0.2
+pefile==2024.8.26
+oletools==0.60.2
+pdfminer.six==20231228
+flower==2.0.1
+chromadb-client==0.6.3
+sentence-transformers==3.4.1
+# NOTE: pyjsclear, jsbeautifier, yara-python, lief, capstone
+# are installed inside the Docker sandbox only (see docker/Dockerfile.sandbox)
+# They are NOT needed on the host.
+pytest==8.3.4
+pytest-asyncio==0.24.0

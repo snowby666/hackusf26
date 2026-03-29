@@ -1,0 +1,33 @@
+{
+  "defaultAction": "SCMP_ACT_ERRNO",
+  "syscalls": [
+    {
+      "names": [
+        "read", "write", "open", "close", "stat", "fstat",
+        "mmap", "mprotect", "munmap", "brk", "execve",
+        "clone", "fork", "wait4", "exit", "exit_group",
+        "ptrace", "getpid", "getppid", "getcwd", "chdir",
+        "openat", "newfstatat", "readlink", "readlinkat",
+        "getdents64", "lstat", "access", "faccessat",
+        "pipe", "pipe2", "dup", "dup2", "dup3",
+        "select", "pselect6", "poll", "ppoll",
+        "kill", "tkill", "tgkill",
+        "madvise", "futex", "set_robust_list",
+        "arch_prctl", "set_tid_address",
+        "rt_sigaction", "rt_sigprocmask", "rt_sigreturn",
+        "ioctl", "fcntl", "flock",
+        "nanosleep", "clock_nanosleep", "clock_gettime",
+        "sysinfo", "uname", "getuid", "getgid", "geteuid", "getegid",
+        "setitimer", "getitimer", "alarm",
+        "prctl", "sched_getaffinity", "sched_yield",
+        "getrandom", "memfd_create",
+        "pread64", "pwrite64", "readv", "writev",
+        "sendfile", "splice", "tee",
+        "epoll_create1", "epoll_ctl", "epoll_wait",
+        "eventfd2", "timerfd_create", "timerfd_settime",
+        "signalfd4"
+      ],
+      "action": "SCMP_ACT_ALLOW"
+    }
+  ]
+}
