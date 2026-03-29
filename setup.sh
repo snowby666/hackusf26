@@ -260,6 +260,8 @@ cmd_dev() {
     API_PID=$!
 
     log "Starting UI dev server on :3000..."
+    # Sync NEXT_PUBLIC_* vars from root .env into ui/.env.local so Next.js picks them up
+    grep "^NEXT_PUBLIC_" "$ROOT_DIR/.env" > "$ROOT_DIR/ui/.env.local" 2>/dev/null || true
     cd "$ROOT_DIR/ui"
     npm run dev &
     UI_PID=$!
