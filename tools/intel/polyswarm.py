@@ -21,8 +21,10 @@ class PolySwarmSource(BaseIntelSource):
                 return IntelResult(self.name, True, None, {}, f"HTTP {r.status_code}")
             data = r.json().get("result", {})
             assertions = data.get("assertions", [])
+            if not assertions:
+                return IntelResult(self.name, True, False, {})
             malicious = [a for a in assertions if a.get("verdict") is True]
-            return IntelResult(self.name, True, True, {
+            return IntelResult(self.name, True, len(malicious) > 0, {
                 "detections": len(malicious),
                 "total_engines": len(assertions),
                 "first_seen": data.get("first_seen"),

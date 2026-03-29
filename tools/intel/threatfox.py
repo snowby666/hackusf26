@@ -20,14 +20,14 @@ class ThreatFoxSource(BaseIntelSource):
                     timeout=10,
                 )
             data = r.json()
-            if data.get("query_status") == "no_result":
-                return IntelResult(self.name, True, False, {})
             iocs = data.get("data", [])
+            if data.get("query_status") != "ok" or not iocs:
+                return IntelResult(self.name, True, False, {})
             return IntelResult(self.name, True, True, {
                 "ioc_matches": len(iocs),
-                "malware": iocs[0].get("malware") if iocs else None,
-                "confidence": iocs[0].get("confidence_level") if iocs else None,
-                "tags": iocs[0].get("tags", []) if iocs else [],
+                "malware": iocs[0].get("malware"),
+                "confidence": iocs[0].get("confidence_level"),
+                "tags": iocs[0].get("tags", []),
             })
         except Exception as e:
             return IntelResult(self.name, False, None, {}, str(e))

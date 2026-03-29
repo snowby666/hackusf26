@@ -20,7 +20,8 @@ class URLhausSource(BaseIntelSource):
                     timeout=10,
                 )
             data = r.json()
-            if data.get("query_status") == "no_results":
+            status = data.get("query_status", "")
+            if status != "ok" or not data.get("urls"):
                 return IntelResult(self.name, True, False, {})
             return IntelResult(self.name, True, True, {
                 "urls": [u["url"] for u in data.get("urls", [])[:5]],
