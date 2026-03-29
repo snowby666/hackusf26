@@ -11,13 +11,14 @@ def get_client() -> AsyncIOMotorClient:
     if _client is None:
         uri = os.environ.get("MONGODB_URI", "mongodb://localhost:27017/sentinelhive")
         logger.info("Connecting to MongoDB at %s", uri.split("@")[-1] if "@" in uri else uri)
+        is_local = "localhost" in uri or "127.0.0.1" in uri
         _client = AsyncIOMotorClient(
             uri,
             serverSelectionTimeoutMS=10000,
             connectTimeoutMS=10000,
             socketTimeoutMS=20000,
             retryWrites=True,
-            tlsAllowInvalidCertificates=False,
+            tls=not is_local,
         )
     return _client
 
